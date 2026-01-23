@@ -1,22 +1,23 @@
-# VITAL-Trustworthy-Interaction-Benchmark
+# VITAL Benchmark (Project Page)
 
-This repository is the official placeholder for the paper:
-
-**Toward Trustworthy Interaction Understanding in Mixed Traffic:  
-A Difficulty-Aware and Causal-Consistent Benchmark for Vision-Language Models**
+This repository is the official project page for:
+**"Toward Trustworthy Interaction Understanding in Mixed Traffic: A Difficulty-Aware and Causal-Consistent Benchmark for Vision-Language Models"**
 
 ## Status
-🚧 The repository is currently under construction.
+🚧 Code, processed annotations, and scenario configuration files will be released **upon acceptance / publication**.
 
-All code, preprocessed datasets, and scenario configuration files will be
-released **upon acceptance / publication** of the paper.
+## What will be released
+- Evaluation code for structured causal schema prediction
+- Preprocessing scripts and clip reproduction manifest
+- Scenario configuration files and benchmark splits
+- Baselines and inference wrappers for evaluated VLMs
 
-## Contents (Planned)
-- Benchmark construction pipeline
-- Difficulty-aware scenario annotations
-- Causal-consistent evaluation protocol
-- Vision-Language Model baselines
-- Preprocessed datasets and configuration files
-
-## Contact
-If you have any questions, please contact the authors via the paper.
+## Citation
+If you find this work useful, please cite:
+```bibtex
+@article{zhao2025vital,
+  title={Toward Trustworthy Interaction Understanding in Mixed Traffic: A Difficulty-Aware and Causal-Consistent Benchmark for Vision-Language Models},
+  author={...},
+  journal={IEEE Transactions on Intelligent Transportation Systems},
+  year={2025}
+}
