@@ -1,6 +1,5 @@
 # VITAL Benchmark
-### Toward Trustworthy Interaction Understanding in Mixed Traffic  
-**A Difficulty-Aware and Causal-Consistent Benchmark for Vision-Language Models**
+### A Difficulty-Aware Trustworthiness Benchmark for Vision-Language Interaction Reasoning in Mixed-Traffic Automated Driving
 
 [![Paper](https://img.shields.io/badge/Paper-TITS%202025-blue)](#)
 [![Status](https://img.shields.io/badge/Status-Release%20upon%20acceptance%2Fpublication-orange)](#status)
