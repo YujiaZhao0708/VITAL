@@ -1,7 +1,7 @@
 # VITAL Benchmark
 ### A Difficulty-Aware Trustworthiness Benchmark for Vision-Language Interaction Reasoning in Mixed-Traffic Automated Driving
 
-[![Paper](https://img.shields.io/badge/Paper-TITS%202025-blue)](#)
+[![Paper](https://img.shields.io/badge/Paper-TITS%202026-blue)](#)
 [![Status](https://img.shields.io/badge/Status-Release%20upon%20acceptance%2Fpublication-orange)](#status)
 [![Task](https://img.shields.io/badge/Task-Structured%20Causal%20Schema%20Prediction-purple)](#task)
 
