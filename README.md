@@ -5,7 +5,7 @@
 [![Status](https://img.shields.io/badge/Status-Release%20upon%20acceptance%2Fpublication-orange)](#status)
 [![Task](https://img.shields.io/badge/Task-Structured%20Causal%20Schema%20Prediction-purple)](#task)
 
-> **VITAL** (Vision-Language Interaction Trustworthiness Assessment with Leveled Difficulty) evaluates **planning-relevant trustworthiness** of VLMs in **mixed-traffic VRU interactions** via **structured causal interaction schemas**, **difficulty stratification (L1–L4)**, **hierarchical failure taxonomy (F1–F8)**, and a **causal-consistency probing ladder (C0/C1/C2)**. :contentReference[oaicite:3]{index=3}
+> **VITAL** (Vision-Language Interaction Trustworthiness Assessment with Leveled Difficulty) evaluates **planning-relevant trustworthiness** of VLMs in **mixed-traffic VRU interactions** via **structured causal interaction schemas**, **difficulty stratification (L1–L4)**, **hierarchical failure taxonomy (F1–F8)**, and a **causal-consistency probing ladder (C0/C1/C2)**.
 
 ---
 
