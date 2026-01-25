@@ -50,13 +50,14 @@ Current benchmarks can produce an **average-score illusion**: models may look st
 **VITAL-8K** contains **8,720 ego-centric mixed-traffic VRU interaction instances**, annotated under a **tiered consensus protocol** to support **schema-level** evaluation. 
 All samples are derived from **publicly accessible sources** (e.g., DADA, CycleCrash, CAP) plus additional collected videos; we will release a **full sample manifest** and **reproducible preprocessing scripts** to reconstruct evaluation clips from original sources.
 
----
-
 <p align="center">
   <!-- Recommended: add paper figures here -->
   <img src="Fig.2.svg" width="100%">
   <br>Fig. 2: Overview of the VITAL benchmark framework for VRU interaction reasoning.
 </p>
+
+
+---
 
 
 ## Task
