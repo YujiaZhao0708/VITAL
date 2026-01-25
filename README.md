@@ -11,8 +11,8 @@
 ---
 
 ## 🔥 News
-- **Code + processed annotations + scenario configs** will be released **upon acceptance / publication**. :contentReference[oaicite:4]{index=4}
-- Project page: `https://github.com/YujiaZhao0708/VITAL` :contentReference[oaicite:5]{index=5}
+- **Code + processed annotations + scenario configs** will be released **upon acceptance / publication**.
+- Project page: `https://github.com/YujiaZhao0708/VITAL` 
 
 ---
 
@@ -36,29 +36,38 @@
 ---
 
 ## Overview
-Current benchmarks can produce an **average-score illusion**: models may look strong on aggregate while failing in **long-tail, safety-critical** cases. VITAL addresses this by shifting evaluation from surface metrics to **evidence-grounded causal reasoning** with built-in diagnosis tools. :contentReference[oaicite:6]{index=6}
+Current benchmarks can produce an **average-score illusion**: models may look strong on aggregate while failing in **long-tail, safety-critical** cases. VITAL addresses this by shifting evaluation from surface metrics to **evidence-grounded causal reasoning** with built-in diagnosis tools.
 
 <p align="center">
   <!-- Recommended: add paper figures here -->
-  <img src="assets/Fig.1.svg" width="85%">
+  <img src="Fig.1.svg" width="85%">
   <br>Fig. 1: From average accuracy to causal trustworthiness.
 </p>
 
 ---
 
 ## VITAL-8K Dataset
-**VITAL-8K** contains **8,720 ego-centric mixed-traffic VRU interaction instances**, annotated under a **tiered consensus protocol** to support **schema-level** evaluation. :contentReference[oaicite:7]{index=7} :contentReference[oaicite:8]{index=8}  
-All samples are derived from **publicly accessible sources** (e.g., DADA, CycleCrash, CAP) plus additional collected videos; we will release a **full sample manifest** and **reproducible preprocessing scripts** to reconstruct evaluation clips from original sources. :contentReference[oaicite:9]{index=9}
+**VITAL-8K** contains **8,720 ego-centric mixed-traffic VRU interaction instances**, annotated under a **tiered consensus protocol** to support **schema-level** evaluation. 
+All samples are derived from **publicly accessible sources** (e.g., DADA, CycleCrash, CAP) plus additional collected videos; we will release a **full sample manifest** and **reproducible preprocessing scripts** to reconstruct evaluation clips from original sources.
 
 ---
+
+<p align="center">
+  <!-- Recommended: add paper figures here -->
+  <img src="Fig.2.svg" width="100%">
+  <br>Fig. 2: Overview of the VITAL benchmark framework for VRU interaction reasoning.
+</p>
+
 
 ## Task
 We cast trustworthy interaction understanding as a **structured prediction** problem.  
 Given an ego-centric video sequence **V**, the model predicts a **causal interaction schema**:
 
-\[
+
+$$
 \hat{S}=\langle E_{onset}, C_{chain}, T_{order}, O_{crit}, A_{social}\rangle
-\]
+$$
+
 
 - **Eonset**: onset time + onset event  
 - **Cchain**: causal evolution chain  
@@ -66,7 +75,7 @@ Given an ego-centric video sequence **V**, the model predicts a **causal interac
 - **Ocrit**: terminal safety-critical outcome  
 - **Asocial**: social context / implied intent  
 
-This design forces models to commit to **explicit causal hypotheses** rather than only fluent free-form description. :contentReference[oaicite:10]{index=10}
+This design forces models to commit to **explicit causal hypotheses** rather than only fluent free-form description.
 
 ---
 
@@ -75,13 +84,13 @@ To reveal long-tail robustness gaps, VITAL assigns each instance a composite dif
 - **Evidence observability** (perceptual ambiguity)
 - **Causal reasoning depth**
 - **Behavioral uncertainty**  
-and stratifies samples into four levels via quartiles (**L1–L4**). :contentReference[oaicite:11]{index=11} :contentReference[oaicite:12]{index=12}
+and stratifies samples into four levels via quartiles (**L1–L4**). 
 
 **Level definitions** (paper-aligned):
 - **L1 (Basic)**: low ambiguity, short causal chains, limited variability  
 - **L2 (Standard)**: typical urban interactions, moderate observability  
 - **L3 (Complex)**: dominated by at least one hard factor (low observability / multi-step causal reasoning / frequent mode switching)  
-- **L4 (Extreme)**: jointly low observability + deep causal structure + high uncertainty; stress-test for brittle reasoning and hallucinated causal attributions :contentReference[oaicite:13]{index=13}
+- **L4 (Extreme)**: jointly low observability + deep causal structure + high uncertainty; stress-test for brittle reasoning and hallucinated causal attributions
 
 ---
 
@@ -89,7 +98,7 @@ and stratifies samples into four levels via quartiles (**L1–L4**). :contentRef
 To diagnose root causes beyond accuracy, VITAL defines a **three-tier failure taxonomy**:
 - **Tier 1**: temporal & structural deviations  
 - **Tier 2**: semantic hallucinations & causal fabrication  
-- **Tier 3**: safety-critical misinterpretations :contentReference[oaicite:14]{index=14}
+- **Tier 3**: safety-critical misinterpretations 
 
 Failures (F1–F8) include (examples):
 - **F1** onset blindness (temporal lag)
@@ -99,16 +108,15 @@ Failures (F1–F8) include (examples):
 - **F5** causal gap (connectivity failure)
 - **F6** criticality misclassification
 - **F7** awareness inversion (theory-of-mind failure)
-- **F8** narrative hallucination (attribute error) :contentReference[oaicite:15]{index=15}
+- **F8** narrative hallucination (attribute error) 
 
 ---
 
 ## Causal Consistency Probing (C0/C1/C2)
 Beyond “what errors occur”, VITAL probes **why** they occur using a **three-level constraint ladder** inspired by a hierarchy of causation:
 - **C0: Free generation**
-- **C1: Structural conditioning** — enforces causal flow *Eonset → Cchain → Ocrit*, discouraging premature outcome guessing; targets structural deviations like chain collapse / order inversion :contentReference[oaicite:16]{index=16}
-- **C2: Evidence grounding** — requires semantic assertions be supported by observable evidence; otherwise output `Unknown` (counter-hallucination), directly targeting fabrication & narrative hallucination :contentReference[oaicite:17]{index=17}
-
+- **C1: Structural conditioning** — enforces causal flow *Eonset → Cchain → Ocrit*, discouraging premature outcome guessing; targets structural deviations like chain collapse / order inversion
+- **C2: Evidence grounding** — requires semantic assertions be supported by observable evidence; otherwise output Unknown (counter-hallucination), directly targeting fabrication & narrative hallucination 
 ---
 
 ## What will be released
@@ -116,7 +124,7 @@ Upon acceptance/publication, we will release:
 - **Evaluation code** for structured causal schema prediction
 - **Processed annotations** + **benchmark splits** + **scenario configuration files**
 - **Preprocessing scripts** and **clip reproduction manifest**
-- **Baselines** and **inference wrappers** for evaluated VLMs :contentReference[oaicite:18]{index=18} :contentReference[oaicite:19]{index=19}
+- **Baselines** and **inference wrappers** for evaluated VLMs 
 
 ---
 
