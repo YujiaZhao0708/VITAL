@@ -40,8 +40,8 @@ Current benchmarks can produce an **average-score illusion**: models may look st
 
 <p align="center">
   <!-- Recommended: add paper figures here -->
-  <!-- <img src="assets/fig1.png" width="85%"> -->
-  <!-- <br>Fig. 1: From average accuracy to causal trustworthiness. -->
+  <img src="assets/Fig.1.svg" width="85%">
+  <br>Fig. 1: From average accuracy to causal trustworthiness.
 </p>
 
 ---
