@@ -143,7 +143,7 @@ If you find this work useful, please cite:
 ```bibtex
 @article{zhao2026vital,
   title={Toward Trustworthy Interaction Understanding in Mixed Traffic: A Difficulty-Aware and Causal-Consistent Benchmark for Vision-Language Models},
-  author={Yujia Zhao, Jie Wang, Jialin Fan, An Xie, Ying Ni, and Jian Sun},
+  author={Yujia Zhao, Jie Wang, Yixin Li, Jialin Fan, Ying Ni, and Jian Sun},
   journal={IEEE Transactions on Intelligent Transportation Systems},
   year={2026}
 }
