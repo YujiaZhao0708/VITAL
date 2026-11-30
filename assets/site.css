@@ -21,7 +21,7 @@
 body { margin: 0; font-size: 1rem; line-height: 1.55; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: var(--blue); text-underline-offset: .18em; }
-a, button, summary { -webkit-tap-highlight-color: transparent; }
+a, button { -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
 button { font: inherit; }
 [hidden] { display: none !important; }
@@ -64,8 +64,6 @@ nav a:is(:hover, :focus-visible) { color: var(--blue); text-decoration: underlin
   gap: clamp(2rem, 5vw, 4rem);
   padding-block: 4rem;
 }
-
-.manuscript { margin: 0 0 .45rem; font-size: .875rem; font-weight: 600; color: var(--blue); }
 
 h1, h2, p { margin-top: 0; }
 
@@ -208,24 +206,6 @@ h2 {
 
 .benchmark-counts dt { color: var(--blue); font: 700 clamp(1.85rem, 3.5vw, 2.5rem) / 1.1 var(--serif); }
 .benchmark-counts dd { margin: .25rem .25rem 0; color: var(--muted); }
-.release { margin: 1.1rem 0 0; text-align: center; font-size: .94rem; }
-
-.score-code {
-  margin: 1.3rem auto 0;
-  max-width: 40rem;
-  border-block: 1px solid var(--rule);
-}
-
-.score-code summary {
-  width: fit-content;
-  margin-inline: auto;
-  padding: .58rem .25rem;
-  color: var(--blue);
-  cursor: pointer;
-  font: 700 1.08rem / 1.35 var(--serif);
-}
-
-.score-code[open] pre { margin-bottom: .7rem; }
 
 pre {
   margin: 0;
@@ -253,5 +233,4 @@ pre {
   .timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .case-comparison, .case-readings { grid-template-columns: 1fr; }
   .benchmark-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: .85rem; }
-  .score-code pre { padding-inline: .65rem; white-space: pre-wrap; }
 }
