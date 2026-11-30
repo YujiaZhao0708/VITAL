@@ -6,7 +6,7 @@
   <meta name="description" content="VITAL-8K, a difficulty-aware benchmark for vision-language interaction reasoning in mixed-traffic automated driving.">
   <meta name="theme-color" content="#f6f7f6">
   <title>VITAL · Mixed-Traffic Interaction Reasoning</title>
-  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/site.css?v=paper">
   <script src="assets/case.js" defer></script>
 </head>
 <body>
@@ -86,30 +86,31 @@
       </div>
     </section>
 
-    <section class="section" id="results" aria-labelledby="results-title">
+    <section class="section paper-section" id="results" aria-labelledby="results-title">
       <h2 id="results-title">Results</h2>
       <div class="figures">
-        <a href="assets/vital-specialization-crossing.png">
-          <img src="assets/vital-specialization-crossing.png" width="1792" height="992" loading="lazy" alt="Table V. GPT-4o leads Dolphins at L1 and L2. Dolphins leads at L3 and L4, scoring 40.95 at L4 compared with 12.45 for GPT-4o.">
+        <a href="assets/vital-specialization-crossing.png?v=paper">
+          <img src="assets/vital-specialization-crossing.png?v=paper" width="1512" height="810" loading="lazy" alt="Table V. GPT-4o leads Dolphins at L1 and L2. Dolphins leads at L3 and L4, scoring 40.95 at L4 compared with 12.45 for GPT-4o.">
         </a>
-        <a href="assets/vital-outcome-reasoning-decoupling.png">
-          <img src="assets/vital-outcome-reasoning-decoupling.png" width="1792" height="992" loading="lazy" alt="Section V-B. Among expert-correct critical outcomes, reasoning falls below the causal coherence or evidence-grounding criterion in 84.0% of GPT-4o outputs and 27.3% of Dolphins outputs.">
+        <a href="assets/vital-outcome-reasoning-decoupling.png?v=paper">
+          <img src="assets/vital-outcome-reasoning-decoupling.png?v=paper" width="1512" height="810" loading="lazy" alt="Section V-B. Among expert-correct critical outcomes, reasoning falls below the causal coherence or evidence-grounding criterion in 84.0% of GPT-4o outputs and 27.3% of Dolphins outputs.">
         </a>
-        <details class="disclosure">
-          <summary>Chain fabrication under joint ambiguity and causal depth</summary>
-          <a href="assets/vital-chain-fabrication-f3.png">
-            <img src="assets/vital-chain-fabrication-f3.png" width="1984" height="1072" loading="lazy" alt="Table VI. The standardized F3 interaction contrasts are +26, +34, and +4 percentage points for InternVL3, GPT-4o, and Dolphins.">
-          </a>
-        </details>
+        <a class="wide-figure" href="assets/vital-chain-fabrication-f3.png?v=paper">
+          <img src="assets/vital-chain-fabrication-f3.png?v=paper" width="1512" height="371" loading="lazy" alt="Table VI. F3 chain-fabrication rates by ambiguity and causal depth. The interaction contrasts are +26, +34, and +4 percentage points for InternVL3, GPT-4o, and Dolphins.">
+        </a>
       </div>
     </section>
 
-    <section class="section" id="eccr" aria-labelledby="eccr-title">
-      <h2 id="eccr-title">Evidence-Checked Causal Refinement</h2>
-      <p>ECCR uses the same VLM to generate a causal schema, verify claims against the clip, and refine the explanation.</p>
-      <a class="figure-link" href="assets/vital-eccr-comparison.png">
-        <img src="assets/vital-eccr-comparison.png" width="1984" height="992" loading="lazy" alt="Table VII and Section V-D. ECCR gains 2.45 mean VITAL-Score points over matched three-call self-refinement. In 120 paired L4 groups, fully supported chains rise from 55.8% to 65.8%, and non-Unknown outcome coverage moves from 93.3% to 90.8%.">
-      </a>
+    <section class="section paper-section" id="eccr" aria-labelledby="eccr-title">
+      <h2 id="eccr-title">ECCR</h2>
+      <div class="eccr-tables">
+        <a href="assets/vital-eccr-comparison.png?v=paper">
+          <img src="assets/vital-eccr-comparison.png?v=paper" width="1404" height="522" loading="lazy" alt="Table VII. VITAL-Score for C0, C2, self-refinement, and ECCR across five models. ECCR has a mean score of 53.43.">
+        </a>
+        <a href="assets/vital-eccr-human-evaluation.png?v=paper">
+          <img src="assets/vital-eccr-human-evaluation.png?v=paper" width="1404" height="455" loading="lazy" alt="Section V-D. Expert evaluation on 120 paired L4 groups. Fully supported chains rise from 55.8% to 65.8%, and non-Unknown outcome coverage moves from 93.3% to 90.8%.">
+        </a>
+      </div>
     </section>
 
     <section class="section" id="benchmark" aria-labelledby="benchmark-title">

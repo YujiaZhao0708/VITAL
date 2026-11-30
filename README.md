@@ -32,18 +32,17 @@ Tongji University · Zhejiang Police College
 
 [Interactive comparison](https://yujiazhao0708.github.io/VITAL/#case-study) · [Dashcam MP4](assets/fig10-dashcam.mp4) · [CAP-DATA](https://github.com/JWFanggit/LOTVS-CAP)
 
+<div align="center">
+
 ## Key Findings
+
+</div>
 
 [![VITAL-Score across L1–L4 for four models. GPT-4o leads Dolphins on L1 and L2, and Dolphins leads on L3 and L4.](assets/vital-specialization-crossing.png)](assets/vital-specialization-crossing.png)
 
 [![Outcome–reasoning decoupling among expert-correct critical outcomes. GPT-4o 84.0%, InternVL3 80.2%, Qwen2-VL 72B 79.3%, DriveLM 35.7%, and Dolphins 27.3%.](assets/vital-outcome-reasoning-decoupling.png)](assets/vital-outcome-reasoning-decoupling.png)
 
-<details>
-<summary><b>Chain fabrication under joint ambiguity and causal depth</b></summary>
-
 [![Table VI standardized chain-fabrication rates. The interaction contrasts are +26, +34, and +4 percentage points for InternVL3, GPT-4o, and Dolphins.](assets/vital-chain-fabrication-f3.png)](assets/vital-chain-fabrication-f3.png)
-
-</details>
 
 <details>
 <summary><b>Result tables</b></summary>
@@ -239,14 +238,20 @@ VITAL uses controlled generation constraints to characterize how observable reas
 
 In the paired human evaluation, structural-chain violations fall from 45.0% to 24.2% under C1. Unsupported causal attribution falls from 51.7% to 30.8% under C2.
 
+<div align="center">
+
 ## ECCR
 
-**Evidence-Checked Causal Refinement** uses three inference calls with the same VLM. It generates a structured schema, checks each claim against the video, and refines the explanation. The verifier labels claims `Supported`, `Contradicted`, or `Unverifiable`.
+</div>
 
-[![ECCR results across five models and human evaluation on 120 matched L4 model–video groups. Fully supported chains rise from 55.8% under C2 to 65.8% with ECCR, and non-Unknown outcome coverage moves from 93.3% to 90.8%.](assets/vital-eccr-comparison.png)](assets/vital-eccr-comparison.png)
+[![Table VII VITAL-Score for C0, C2, self-refinement, and ECCR across five models](assets/vital-eccr-comparison.png)](assets/vital-eccr-comparison.png)
+
+[![C2 and ECCR expert evaluation on 120 paired L4 groups](assets/vital-eccr-human-evaluation.png)](assets/vital-eccr-human-evaluation.png)
 
 <details>
-<summary><b>Inference-time result tables</b></summary>
+<summary><b>Method and result tables</b></summary>
+
+**Evidence-Checked Causal Refinement** uses three inference calls with the same VLM. It generates a structured schema, checks each claim against the video, and refines the explanation. The verifier labels claims `Supported`, `Contradicted`, or `Unverifiable`.
 
 The self-refinement baseline and ECCR use three inference calls with matched per-call token limits. Mean VITAL-Score gains are +2.83 over C2 and +2.45 over matched self-refinement on VITAL-8K, and +2.6 over C2 on external JAAD/PIE.
 
