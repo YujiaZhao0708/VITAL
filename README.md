@@ -8,29 +8,87 @@
 
 Tongji University · Zhejiang Police College
 
-[![Manuscript](https://img.shields.io/static/v1?label=Manuscript&message=IEEE%20T-ITS&color=3478D4&style=flat-square)](#citation)
-[![Dataset](https://img.shields.io/static/v1?label=VITAL-8K&message=8%2C720%20Instances&color=3478D4&style=flat-square)](#vital-8k-dataset)
-[![Models](https://img.shields.io/static/v1?label=VLMs&message=14%20Models&color=64748B&style=flat-square)](#key-findings)
-[![Difficulty](https://img.shields.io/static/v1?label=Difficulty&message=L1-L4&color=64748B&style=flat-square)](#difficulty-stratification)
-[![Release](https://img.shields.io/static/v1?label=Release&message=Pending&color=C48A36&style=flat-square)](#release-plan)
+[![Manuscript](https://img.shields.io/static/v1?label=Manuscript&message=IEEE%20T-ITS&color=5A7E96&style=flat-square)](#citation)
+[![Dataset](https://img.shields.io/static/v1?label=VITAL-8K&message=8%2C720%20Instances&color=4F7E2F&style=flat-square)](#vital-8k-dataset)
+[![Release](https://img.shields.io/static/v1?label=Release&message=Pending&color=A56238&style=flat-square)](#release-plan)
 
-**From surface-level accuracy to evidence-grounded causal trustworthiness.**
+[Project Page](https://yujiazhao0708.github.io/VITAL/) · [Case Study](#case-study) · [Findings](#key-findings) · [Overview](#overview) · [Dataset](#vital-8k-dataset) · [Task](#task) · [Evaluation](#vital-score) · [ECCR](#eccr) · [Release](#release-plan)
 
-[Overview](#overview) · [Dataset](#vital-8k-dataset) · [Task](#task) · [Evaluation](#vital-score) · [Findings](#key-findings) · [ECCR](#eccr) · [Release](#release-plan)
-
-<img src="Fig.1.svg" width="88%" alt="VITAL motivation: from average accuracy to causal trustworthiness">
-
-<sub>From average-score evaluation to difficulty-aware, evidence-grounded diagnosis.</sub>
+<img src="Fig.1.svg" width="78%" alt="VITAL motivation: from average accuracy to causal trustworthiness">
 
 </div>
 
 ---
 
+## Case Study
+
+<table>
+  <tr><th>Dashcam footage</th><th>Schematic</th></tr>
+  <tr>
+    <td width="50%"><a href="assets/fig10-dashcam.mp4"><img src="assets/fig10-poster.png" alt="The CAP-DATA dashcam view at the onset of the Fig. 10 case"></a></td>
+    <td width="50%"><a href="https://yujiazhao0708.github.io/VITAL/#case-study"><img src="assets/fig10-schematic-0.png" alt="Illustration of the cyclist approaching the interaction zone at onset"></a></td>
+  </tr>
+</table>
+
+[Interactive comparison](https://yujiazhao0708.github.io/VITAL/#case-study) · [Dashcam MP4](assets/fig10-dashcam.mp4) · [CAP-DATA](https://github.com/JWFanggit/LOTVS-CAP)
+
+## Key Findings
+
+[![VITAL-Score across L1–L4 for four models. GPT-4o leads Dolphins on L1 and L2, and Dolphins leads on L3 and L4.](assets/vital-specialization-crossing.png)](assets/vital-specialization-crossing.png)
+
+[![Outcome–reasoning decoupling among expert-correct critical outcomes. GPT-4o 84.0%, InternVL3 80.2%, Qwen2-VL 72B 79.3%, DriveLM 35.7%, and Dolphins 27.3%.](assets/vital-outcome-reasoning-decoupling.png)](assets/vital-outcome-reasoning-decoupling.png)
+
+<details>
+<summary><b>Chain fabrication under joint ambiguity and causal depth</b></summary>
+
+[![Table VI standardized chain-fabrication rates. The interaction contrasts are +26, +34, and +4 percentage points for InternVL3, GPT-4o, and Dolphins.](assets/vital-chain-fabrication-f3.png)](assets/vital-chain-fabrication-f3.png)
+
+</details>
+
+<details>
+<summary><b>Result tables</b></summary>
+
+**VITAL-Score by reference-relative difficulty**
+
+| Representative VLM | L1 | L2 | L3 | L4 |
+|:--|--:|--:|--:|--:|
+| GPT-4o | **94.15** | **68.33** | 22.18 | 12.45 |
+| Qwen2-VL (72B) | 85.26 | 63.72 | 28.49 | 13.87 |
+| Dolphins | 65.12 | 58.43 | **50.16** | **40.95** |
+| InternVL3 | 68.54 | 40.58 | 18.23 | 9.19 |
+
+**Outcome–reasoning decoupling**
+
+| Model | ODR ↓ |
+|:--|--:|
+| GPT-4o | 84.0% |
+| InternVL3 | 80.2% |
+| Qwen2-VL (72B) | 79.3% |
+| DriveLM | 35.7% |
+| Dolphins | 27.3% |
+
+</details>
+
+<details>
+<summary><b>Additional validation and robustness findings</b></summary>
+<br>
+
+| Validation | Reported result |
+|:--|:--|
+| Composite difficulty vs. independent expert ratings | Spearman $\rho = 0.83$ |
+| High-criticality proportion across VITAL L1–L4 | 16.0% → 60.0% |
+| Absolute-threshold exact agreement (held-out VITAL) | 65.0% → 69.0% |
+| Absolute-threshold exact agreement (JAAD/PIE) | 64.0% → 68.5% |
+| Minimum difficulty-rank correlation under weight perturbations | 0.94 |
+| Weight perturbations preserving the family-level crossing | 26 / 26 |
+
+Cross-dataset results support transferability under a common annotation protocol. The external extreme-difficulty subset is small, and these analyses do not establish closed-loop driving safety or population-level traffic risk.
+
+</details>
+
 ## Overview
 
 **VITAL** (Vision-Language Interaction Trustworthiness Assessment with Leveled Difficulty) is a benchmark for evaluating whether vision-language models (VLMs) can reconstruct reliable causal explanations of vulnerable road user (VRU) interactions in mixed-traffic automated driving.
-
-Existing evaluations can conceal an **average-score illusion**: a model may produce a correct outcome or a well-formed response while failing to reconstruct the underlying interaction process. VITAL addresses this gap through structured prediction, difficulty-conditioned evaluation, fine-grained failure diagnosis, and diagnostic-driven reasoning refinement.
 
 <div align="center">
 <table>
@@ -42,11 +100,9 @@ Existing evaluations can conceal an **average-score illusion**: a model may prod
 </tr>
 </table>
 <img src="Fig.2.svg" width="100%" alt="Overview of the VITAL benchmark framework">
-<br>
-<sub>VITAL framework: structured interaction schemas, quantitative difficulty stratification, hierarchical failure taxonomy, and causal-consistency probing.</sub>
 </div>
 
-VITAL is designed for **video-grounded interaction reasoning**, rather than closed-loop vehicle control or direct certification of driving safety.
+VITAL evaluates video-grounded interaction reasoning offline.
 
 ## VITAL-8K Dataset
 
@@ -73,8 +129,6 @@ Videos are selected for interaction relevance and observable evidence, screened 
 | Pedestrian-focused interactions | 53.0% |
 | Cyclist-focused interactions | 43.9% |
 | Other VRUs | 3.2% |
-| Urban road environment | 73.7% |
-| Low-illumination conditions | 19.7% |
 | VRU occlusion | 29.0% |
 | Multi-agent interactions | 38.2% |
 
@@ -156,7 +210,7 @@ The manuscript reports evaluation of **2,240 model outputs** (160 videos × 14 V
 | Ungated structured matching | 0.73 | 0.82 |
 | **VITAL-Score** | **0.83** | **0.90** |
 
-<sub>Reported manuscript results. AUROC measures discrimination of expert-identified critical causal errors.</sub>
+AUROC measures discrimination of expert-identified critical causal errors.
 
 ## Failure Taxonomy
 
@@ -183,85 +237,18 @@ VITAL uses controlled generation constraints to characterize how observable reas
 | **C1** · Structural conditioning | Enforce onset → causal chain → critical outcome | Structural and ordering errors |
 | **C2** · Evidence grounding | Require observable evidence; use `Unknown` when insufficient | Unsupported causal and semantic assertions |
 
-In the reported paired human evaluation, C1 reduces structural-chain violations from 45.0% to 24.2%; C2 further reduces unsupported causal attribution from 51.7% to 30.8%. These conditions characterize output-level responses rather than directly identifying internal neural causal mechanisms.
-
-## Key Findings
-
-Selected results from the revised manuscript highlight three complementary patterns.
-
-### 1. Difficulty-dependent specialization crossing
-
-General-purpose models perform strongly on routine interactions, whereas driving-specialized models can be more resilient in challenging causal-reasoning regimes.
-
-| Representative VLM | L1 | L2 | L3 | L4 |
-|:--|--:|--:|--:|--:|
-| GPT-4o | **94.15** | **68.33** | 22.18 | 12.45 |
-| Qwen2-VL (72B) | 85.26 | 63.72 | 28.49 | 13.87 |
-| Dolphins | 65.12 | 58.43 | **50.16** | **40.95** |
-| InternVL3 | 68.54 | 40.58 | 18.23 | 9.19 |
-
-<sub>VITAL-Score on the reference-relative difficulty levels. Best scores among these four models are bold.</sub>
-
-### 2. Joint ambiguity–causal-depth amplification
-
-When perceptual ambiguity and causal depth are simultaneously high, representative general-purpose models exhibit a stronger descriptive joint increase in chain-fabrication rates than Dolphins.
-
-| Model | Joint high-difficulty F3 rate | Interaction contrast |
-|:--|--:|--:|
-| InternVL3 | 84.0% | +26 pp |
-| GPT-4o | 83.0% | +34 pp |
-| Dolphins | 18.0% | +4 pp |
-
-The interaction contrast is measured on the probability scale; it describes an observed association and is not a direct identification of the model's internal reasoning mechanism.
-
-### 3. Outcome–reasoning decoupling
-
-A correct terminal-state prediction does not guarantee a supported causal explanation. Among expert-correct outcomes, the reported **outcome–reasoning decoupling rate (ODR)** is:
-
-| Model | ODR ↓ |
-|:--|--:|
-| GPT-4o | 84.0% |
-| InternVL3 | 80.2% |
-| Qwen2-VL (72B) | 79.3% |
-| DriveLM | 35.7% |
-| Dolphins | 27.3% |
-
-<details>
-<summary><b>Additional validation and robustness findings</b></summary>
-<br>
-
-| Validation | Reported result |
-|:--|:--|
-| Composite difficulty vs. independent expert ratings | Spearman $\rho = 0.83$ |
-| High-criticality proportion across VITAL L1–L4 | 16.0% → 60.0% |
-| Absolute-threshold exact agreement (held-out VITAL) | 65.0% → 69.0% |
-| Absolute-threshold exact agreement (JAAD/PIE) | 64.0% → 68.5% |
-| Minimum difficulty-rank correlation under weight perturbations | 0.94 |
-| Weight perturbations preserving the family-level crossing | 26 / 26 |
-
-Cross-dataset results support transferability under a common annotation protocol. The external extreme-difficulty subset is small, and these analyses do not establish closed-loop driving safety or population-level traffic risk.
-
-</details>
+In the paired human evaluation, structural-chain violations fall from 45.0% to 24.2% under C1. Unsupported causal attribution falls from 51.7% to 30.8% under C2.
 
 ## ECCR
 
-**Evidence-Checked Causal Refinement (ECCR)** translates VITAL's failure diagnosis into a training-free inference-time refinement procedure. It uses the same VLM backbone for three calls without accessing benchmark reference annotations at inference time.
+**Evidence-Checked Causal Refinement** uses three inference calls with the same VLM. It generates a structured schema, checks each claim against the video, and refines the explanation. The verifier labels claims `Supported`, `Contradicted`, or `Unverifiable`.
 
-<div align="center">
-<table>
-<tr>
-<td align="center" width="30%"><b>01 · Generate</b><br>Produce a structured causal schema under C1.</td>
-<td align="center" width="5%">→</td>
-<td align="center" width="30%"><b>02 · Verify</b><br>Audit claims against visual evidence and temporal consistency.</td>
-<td align="center" width="5%">→</td>
-<td align="center" width="30%"><b>03 · Refine</b><br>Preserve supported claims; correct or abstain on unsupported details.</td>
-</tr>
-</table>
-</div>
+[![ECCR results across five models and human evaluation on 120 matched L4 model–video groups. Fully supported chains rise from 55.8% under C2 to 65.8% with ECCR, and non-Unknown outcome coverage moves from 93.3% to 90.8%.](assets/vital-eccr-comparison.png)](assets/vital-eccr-comparison.png)
 
-Claim-level verification assigns one of three states: `Supported`, `Contradicted`, or `Unverifiable`. Unlike single-pass C2, ECCR explicitly uses these verification states for targeted correction.
+<details>
+<summary><b>Inference-time result tables</b></summary>
 
-### Inference-time comparison
+The self-refinement baseline and ECCR use three inference calls with matched per-call token limits. Mean VITAL-Score gains are +2.83 over C2 and +2.45 over matched self-refinement on VITAL-8K, and +2.6 over C2 on external JAAD/PIE.
 
 | Model | C0 | C2 | Self-refinement | ECCR |
 |:--|--:|--:|--:|--:|
@@ -272,12 +259,6 @@ Claim-level verification assigns one of three states: `Supported`, `Contradicted
 | DriveLM | 47.88 | 51.23 | 51.71 | **54.10** |
 | **Mean** | **46.25** | **50.60** | **50.98** | **53.43** |
 
-<sub>Reported VITAL-Score comparison. The self-refinement baseline and ECCR use three inference calls with matched per-call token limits.</sub>
-
-**Mean gains:** +2.83 points over C2, +2.45 over matched self-refinement, and +2.6 over C2 on the external JAAD/PIE evaluation.
-
-On 120 matched extreme-difficulty model–video groups, the manuscript reports the following human-assessed changes from C2 to ECCR:
-
 | Human-assessed indicator | C2 | ECCR |
 |:--|--:|--:|
 | Fully supported causal chains ↑ | 55.8% | **65.8%** |
@@ -286,22 +267,24 @@ On 120 matched extreme-difficulty model–video groups, the manuscript reports t
 | False-safe judgments ↓ | 13.3% | **8.3%** |
 | Non-Unknown outcome coverage | 93.3% | 90.8% |
 
-ECCR trades additional inference calls for improved evidence support. Its same-model verifier remains fallible, and the method cannot recover genuinely missing observations.
+ECCR trades additional inference calls for improved evidence support. The same-model verifier remains fallible.
+
+</details>
 
 ## Release Plan
 
-> **Status:** The project is currently in its pre-release stage. The planned code and processed annotations will be made available upon acceptance or publication, subject to applicable permissions.
+The benchmark is in pre-release. Code and processed annotations are planned upon acceptance or publication, subject to data-use permissions.
 
 | Resource | Availability |
 |:--|:--|
-| Project overview and framework figures | Available in this repository |
+| Project overview and figures | Available |
 | Sample manifest and video reconstruction metadata | Planned |
 | Structured causal annotations, benchmark splits, and difficulty assignments | Planned |
 | Preprocessing scripts and evaluation implementation | Planned |
 | VITAL-Score, failure taxonomy, and probing protocols | Planned |
 | Scenario configurations, baseline inference wrappers, and ECCR implementation | Planned |
 
-Third-party videos will be referenced through their original sources rather than redistributed without permission. Author-collected materials will be handled in accordance with applicable distribution and privacy requirements.
+Third-party videos will be referenced through their original sources rather than redistributed without permission. The Fig. 10 excerpt is used with permission. Author-collected materials will be handled in accordance with applicable distribution and privacy requirements.
 
 ## License
 
@@ -324,11 +307,3 @@ If VITAL is relevant to your research, please refer to the manuscript using the 
   url    = {https://github.com/YujiaZhao0708/VITAL}
 }
 ```
-
----
-
-<div align="center">
-
-**VITAL** · Difficulty-aware evaluation · Evidence-grounded reasoning · Trustworthy mixed-traffic interaction understanding
-
-</div>
