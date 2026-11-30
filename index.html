@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="VITAL-8K, a difficulty-aware benchmark for vision-language interaction reasoning in mixed-traffic automated driving.">
-  <meta name="theme-color" content="#f6f7f6">
+  <meta name="theme-color" content="#ffffff">
   <title>VITAL · Mixed-Traffic Interaction Reasoning</title>
-  <link rel="stylesheet" href="assets/site.css?v=paper">
-  <script src="assets/case.js" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=manuscript">
+  <script src="assets/case.js?v=manuscript" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -41,10 +41,7 @@
     </section>
 
     <section class="section" id="case-study" aria-labelledby="case-title">
-      <div class="case-heading">
-        <h2 id="case-title">An occluded cyclist</h2>
-        <span>Fig. 10 · L4</span>
-      </div>
+      <h2 id="case-title" class="case-heading">An occluded cyclist <span>Fig. 10 · L4</span></h2>
       <div class="timeline" id="case-timeline" role="group" aria-label="Jump to a case study milestone" hidden>
         <button type="button" data-time="0" aria-controls="case-video" aria-pressed="true">Onset</button>
         <button type="button" data-time="4.9" aria-controls="case-video" aria-pressed="false">Occlusion</button>
@@ -62,21 +59,20 @@
         </figure>
         <figure class="case-panel">
           <figcaption>Schematic</figcaption>
-          <img id="case-schematic" class="case-media" src="assets/fig10-schematic-0.png" width="800" height="450" alt="A cyclist approaches the interaction zone from the roadside.">
+          <img id="case-schematic" class="case-media" src="assets/fig10-schematic-0.png?v=manuscript" width="800" height="450" alt="A cyclist approaches the interaction zone from the roadside.">
         </figure>
       </div>
-      <h3 class="case-analysis-title">Full-clip analysis</h3>
-      <dl class="case-readings" aria-label="Fig. 10 full-clip analysis">
+      <dl class="case-readings" aria-label="Fig. 10 analysis by phase">
         <div>
           <dt>Human analysis</dt>
           <dd id="case-human">The cyclist approaches the interaction zone.</dd>
         </div>
         <div>
-          <dt>C0 · Free generation</dt>
+          <dt>C<sub>0</sub> · Free generation</dt>
           <dd id="case-c0">A cyclist is near the right side.</dd>
         </div>
         <div>
-          <dt>C2 · Evidence grounding</dt>
+          <dt>C<sub>2</sub> · Evidence grounding</dt>
           <dd id="case-c2">A cyclist is near the road boundary.</dd>
         </div>
       </dl>
@@ -96,7 +92,7 @@
           <img src="assets/vital-outcome-reasoning-decoupling.png?v=paper" width="1512" height="810" loading="lazy" alt="Section V-B. Among expert-correct critical outcomes, reasoning falls below the causal coherence or evidence-grounding criterion in 84.0% of GPT-4o outputs and 27.3% of Dolphins outputs.">
         </a>
         <a class="wide-figure" href="assets/vital-chain-fabrication-f3.png?v=paper">
-          <img src="assets/vital-chain-fabrication-f3.png?v=paper" width="1512" height="371" loading="lazy" alt="Table VI. F3 chain-fabrication rates by ambiguity and causal depth. The interaction contrasts are +26, +34, and +4 percentage points for InternVL3, GPT-4o, and Dolphins.">
+          <img src="assets/vital-chain-fabrication-f3.png?v=paper" width="1512" height="371" loading="lazy" alt="Table VI. F3 chain-fabrication rates by ambiguity and causal depth, standardized for behavioral uncertainty and data source. The interaction contrasts are +26, +34, and +4 percentage points for InternVL3, GPT-4o, and Dolphins.">
         </a>
       </div>
     </section>
@@ -115,7 +111,7 @@
 
     <section class="section" id="benchmark" aria-labelledby="benchmark-title">
       <h2 id="benchmark-title">VITAL-8K</h2>
-      <p>VITAL evaluates evidence-grounded causal reasoning about vulnerable road user interactions in ego-centric video.</p>
+      <p class="benchmark-description">VITAL evaluates video-grounded causal reasoning about vulnerable road user interactions offline.</p>
       <dl class="benchmark-counts">
         <div><dt>8,720</dt><dd>Interaction sequences</dd></div>
         <div><dt>14</dt><dd>Evaluated VLMs</dd></div>
@@ -125,14 +121,25 @@
       <a class="framework" href="Fig.2.svg" aria-label="Open the VITAL framework figure">
         <img src="Fig.2.svg" width="6564" height="3192" loading="lazy" alt="The VITAL benchmark framework, including the interaction schema, difficulty stratification, failure taxonomy, and causal consistency probing.">
       </a>
+      <details class="score-code">
+        <summary>VITAL-Score gate · Eq. (16) · Python</summary>
+        <pre><code>from math import exp
+
+def vital_score(s_core, s_chain, s_aux,
+                kappa, tau_th):
+    z = kappa * (s_chain - tau_th)
+    e = exp(-abs(z))
+    numerator = 1.0 if z &gt;= 0 else e
+    gate = numerator / (1.0 + e)
+    return s_core * gate + s_aux</code></pre>
+      </details>
       <p class="release">Code and processed annotations are planned upon acceptance or publication, subject to data-use permissions. <a href="https://github.com/YujiaZhao0708/VITAL#release-plan">Release plan</a></p>
     </section>
 
     <section class="section citation" id="citation" aria-labelledby="citation-title">
       <h2 id="citation-title">Citation</h2>
       <pre><code>@unpublished{zhao2026vital,
-  title  = {VITAL: A Difficulty-Aware Trustworthiness Benchmark for
-            Vision-Language Interaction Reasoning in Mixed-Traffic Automated Driving},
+  title  = {VITAL: A Difficulty-Aware Trustworthiness Benchmark for Vision-Language Interaction Reasoning in Mixed-Traffic Automated Driving},
   author = {Zhao, Yujia and Wang, Jie and Li, Yixin and Fan, Jialin and Ni, Ying and Sun, Jian},
   note   = {Manuscript},
   year   = {2026},

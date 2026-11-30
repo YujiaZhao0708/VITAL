@@ -8,11 +8,9 @@
 
 Tongji University · Zhejiang Police College
 
-[![Manuscript](https://img.shields.io/static/v1?label=Manuscript&message=IEEE%20T-ITS&color=5A7E96&style=flat-square)](#citation)
-[![Dataset](https://img.shields.io/static/v1?label=VITAL-8K&message=8%2C720%20Instances&color=4F7E2F&style=flat-square)](#vital-8k-dataset)
-[![Release](https://img.shields.io/static/v1?label=Release&message=Pending&color=A56238&style=flat-square)](#release-plan)
+[IEEE T-ITS manuscript](#citation)
 
-[Project Page](https://yujiazhao0708.github.io/VITAL/) · [Case Study](#case-study) · [Findings](#key-findings) · [Overview](#overview) · [Dataset](#vital-8k-dataset) · [Task](#task) · [Evaluation](#vital-score) · [ECCR](#eccr) · [Release](#release-plan)
+[Project Page](https://yujiazhao0708.github.io/VITAL/) · [Case Study](#case-study) · [Results](#key-findings) · [Dataset](#vital-8k-dataset) · [VITAL-Score](#vital-score) · [ECCR](#eccr) · [Release](#release-plan)
 
 <img src="Fig.1.svg" width="78%" alt="VITAL motivation: from average accuracy to causal trustworthiness">
 
@@ -42,7 +40,7 @@ Tongji University · Zhejiang Police College
 
 [![Outcome–reasoning decoupling among expert-correct critical outcomes. GPT-4o 84.0%, InternVL3 80.2%, Qwen2-VL 72B 79.3%, DriveLM 35.7%, and Dolphins 27.3%.](assets/vital-outcome-reasoning-decoupling.png)](assets/vital-outcome-reasoning-decoupling.png)
 
-[![Table VI standardized chain-fabrication rates. The interaction contrasts are +26, +34, and +4 percentage points for InternVL3, GPT-4o, and Dolphins.](assets/vital-chain-fabrication-f3.png)](assets/vital-chain-fabrication-f3.png)
+[![Table VI. Chain-fabrication rates by ambiguity and causal depth, standardized for behavioral uncertainty and data source. The interaction contrasts are +26, +34, and +4 percentage points for InternVL3, GPT-4o, and Dolphins.](assets/vital-chain-fabrication-f3.png)](assets/vital-chain-fabrication-f3.png)
 
 <details>
 <summary><b>Result tables</b></summary>
@@ -57,6 +55,8 @@ Tongji University · Zhejiang Police College
 | InternVL3 | 68.54 | 40.58 | 18.23 | 9.19 |
 
 **Outcome–reasoning decoupling**
+
+ODR is the share of expert-correct critical outcomes for which causal coherence or evidence grounding falls below the acceptance criterion.
 
 | Model | ODR ↓ |
 |:--|--:|
@@ -133,7 +133,7 @@ Videos are selected for interaction relevance and observable evidence, screened 
 
 VRU-type percentages are rounded; scene characteristics can overlap. VITAL-8K intentionally emphasizes safety-relevant interactions and is not an exposure-weighted sample of ordinary traffic.
 
-The planned sample manifest will record source identifiers, interaction segments, structured annotations, and difficulty assignments to support reproducible evaluation.
+The planned sample manifest will record source identifiers and segment information.
 
 </details>
 
@@ -157,7 +157,7 @@ This formulation evaluates explicit causal hypotheses, rather than relying only 
 
 ## Difficulty Stratification
 
-VITAL measures three complementary dimensions of interaction complexity:
+VITAL measures three dimensions of interaction complexity.
 
 | Dimension | Symbol | Description |
 |:--|:--:|:--|
@@ -171,7 +171,7 @@ $$
 \mathcal{D}_{\mathrm{score}}(v)=\sigma\!\left(\alpha I_p(v)+\beta I_c(v)+\gamma I_e(v)\right).
 $$
 
-The coefficients use variance-balanced weighting. The additive fusion provides an interpretable stratification index; it does **not** assume that the effects of difficulty factors on model failures are additive.
+Variance balancing sets each coefficient in inverse proportion to its component’s empirical standard deviation. The index is used for stratification.
 
 ### Two complementary difficulty protocols
 
@@ -189,13 +189,30 @@ The reported difficulty validation uses 400 expert-rated VITAL sequences (200 fo
 
 ## VITAL-Score
 
-VITAL-Score combines hybrid semantic matching, structure-aware causal-chain alignment, and nonlinear causal gating:
+VITAL-Score combines hybrid semantic matching, structure-aware causal-chain alignment, and nonlinear causal gating.
 
 $$
 V_{\mathrm{score}}=\mathcal{S}_{\mathrm{core}}\,\sigma\!\left(\kappa(\mathcal{S}_{\mathrm{chain}}-\tau_{\mathrm{th}})\right)+\mathcal{S}_{\mathrm{aux}}.
 $$
 
-The gate reduces the core contribution when the supporting causal chain is inconsistent, preventing a high outcome score from fully compensating for weak causal reasoning.
+The gate reduces the core contribution when the supporting causal chain is inconsistent. The threshold $\tau_{\mathrm{th}}$ is set from the benchmark’s empirical chain-score distribution. The parameter $\kappa$ controls gate steepness.
+
+<details>
+<summary>VITAL-Score gate · Eq. (16) · Python</summary>
+
+```python
+from math import exp
+
+def vital_score(s_core, s_chain, s_aux,
+                kappa, tau_th):
+    z = kappa * (s_chain - tau_th)
+    e = exp(-abs(z))
+    numerator = 1.0 if z >= 0 else e
+    gate = numerator / (1.0 + e)
+    return s_core * gate + s_aux
+```
+
+</details>
 
 ### Independent expert validation
 
@@ -233,10 +250,10 @@ VITAL uses controlled generation constraints to characterize how observable reas
 | Condition | Generation protocol | Diagnostic emphasis |
 |:--|:--|:--|
 | **C0** · Free generation | Standard task instructions | Baseline failure behavior |
-| **C1** · Structural conditioning | Enforce onset → causal chain → critical outcome | Structural and ordering errors |
-| **C2** · Evidence grounding | Require observable evidence; use `Unknown` when insufficient | Unsupported causal and semantic assertions |
+| **C1** · Structural conditioning | Enforce onset → causal chain → critical outcome, with the chain preceding the final outcome | Chain collapse (F2) and order inversion (F4) |
+| **C2** · Evidence grounding | Require observable evidence for each semantic assertion and use `Unknown` when evidence is insufficient | Chain fabrication (F3) and narrative hallucination (F8) |
 
-In the paired human evaluation, structural-chain violations fall from 45.0% to 24.2% under C1. Unsupported causal attribution falls from 51.7% to 30.8% under C2.
+Across 120 matched L4 model–video groups, structural violations fall from 45.0% under C0 to 24.2% under C1. Unsupported attribution falls from 51.7% under C0 to 30.8% under C2.
 
 <div align="center">
 
@@ -251,9 +268,13 @@ In the paired human evaluation, structural-chain violations fall from 45.0% to 2
 <details>
 <summary><b>Method and result tables</b></summary>
 
-**Evidence-Checked Causal Refinement** uses three inference calls with the same VLM. It generates a structured schema, checks each claim against the video, and refines the explanation. The verifier labels claims `Supported`, `Contradicted`, or `Unverifiable`.
+**Evidence-Checked Causal Refinement** uses three inference calls with the same VLM.
 
-The self-refinement baseline and ECCR use three inference calls with matched per-call token limits. Mean VITAL-Score gains are +2.83 over C2 and +2.45 over matched self-refinement on VITAL-8K, and +2.6 over C2 on external JAAD/PIE.
+1. Generate a schema under C1 and decompose the chain into event claims.
+2. Audit each claim against the video and return evidence intervals, temporal-consistency flags, and a status of supported, contradicted, or unverifiable.
+3. Retain supported claims, correct contradicted or misordered claims, and mark unverifiable details as `Unknown` or remove them. Check the revised chain and critical outcome for consistency.
+
+The self-refinement baseline and ECCR share video inputs, model backbone, call count, and per-call token limits. Mean VITAL-Score gains are +2.83 over C2 and +2.45 over matched self-refinement on VITAL-8K, and +2.6 over C2 on external JAAD/PIE.
 
 | Model | C0 | C2 | Self-refinement | ECCR |
 |:--|--:|--:|--:|--:|
@@ -283,13 +304,11 @@ The benchmark is in pre-release. Code and processed annotations are planned upon
 | Resource | Availability |
 |:--|:--|
 | Project overview and figures | Available |
-| Sample manifest and video reconstruction metadata | Planned |
-| Structured causal annotations, benchmark splits, and difficulty assignments | Planned |
-| Preprocessing scripts and evaluation implementation | Planned |
-| VITAL-Score, failure taxonomy, and probing protocols | Planned |
-| Scenario configurations, baseline inference wrappers, and ECCR implementation | Planned |
+| Sample manifest with source IDs and segment information | Planned |
+| Structured annotations and difficulty assignments | Planned |
+| Preprocessing scripts, evaluation code, and configurations | Planned |
 
-Third-party videos will be referenced through their original sources rather than redistributed without permission. The Fig. 10 excerpt is used with permission. Author-collected materials will be handled in accordance with applicable distribution and privacy requirements.
+The Fig. 10 excerpt is shared with permission.
 
 ## License
 
