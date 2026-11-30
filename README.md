@@ -8,9 +8,7 @@
 
 Tongji University · Zhejiang Police College
 
-[IEEE T-ITS manuscript](#citation)
-
-[Project Page](https://yujiazhao0708.github.io/VITAL/) · [Case Study](#case-study) · [Results](#key-findings) · [Dataset](#vital-8k-dataset) · [VITAL-Score](#vital-score) · [ECCR](#eccr) · [Release](#release-plan)
+[Project Page](https://yujiazhao0708.github.io/VITAL/) · [Case Study](#case-study) · [Results](#key-findings) · [Dataset](#vital-8k-dataset) · [VITAL-Score](#vital-score) · [ECCR](#eccr) · [Resources](#resources) · [Citation](#citation)
 
 <img src="Fig.1.svg" width="78%" alt="VITAL motivation: from average accuracy to causal trustworthiness">
 
@@ -133,8 +131,6 @@ Videos are selected for interaction relevance and observable evidence, screened 
 
 VRU-type percentages are rounded; scene characteristics can overlap. VITAL-8K intentionally emphasizes safety-relevant interactions and is not an exposure-weighted sample of ordinary traffic.
 
-The planned sample manifest will record source identifiers and segment information.
-
 </details>
 
 ## Task
@@ -197,26 +193,9 @@ $$
 
 The gate reduces the core contribution when the supporting causal chain is inconsistent. The threshold $\tau_{\mathrm{th}}$ is set from the benchmark’s empirical chain-score distribution. The parameter $\kappa$ controls gate steepness.
 
-<details>
-<summary>VITAL-Score gate · Eq. (16) · Python</summary>
-
-```python
-from math import exp
-
-def vital_score(s_core, s_chain, s_aux,
-                kappa, tau_th):
-    z = kappa * (s_chain - tau_th)
-    e = exp(-abs(z))
-    numerator = 1.0 if z >= 0 else e
-    gate = numerator / (1.0 + e)
-    return s_core * gate + s_aux
-```
-
-</details>
-
 ### Independent expert validation
 
-The manuscript reports evaluation of **2,240 model outputs** (160 videos × 14 VLMs), assessed independently against the original videos.
+Experts independently assessed **2,240 model outputs** (160 videos × 14 VLMs) against the original videos.
 
 | Evaluation metric | Expert Spearman $\rho$ ↑ | Critical-error AUROC ↑ |
 |:--|--:|--:|
@@ -297,36 +276,20 @@ ECCR trades additional inference calls for improved evidence support. The same-m
 
 </details>
 
-## Release Plan
+## Resources
 
-The benchmark is in pre-release. Code and processed annotations are planned upon acceptance or publication, subject to data-use permissions.
-
-| Resource | Availability |
-|:--|:--|
-| Project overview and figures | Available |
-| Sample manifest with source IDs and segment information | Planned |
-| Structured annotations and difficulty assignments | Planned |
-| Preprocessing scripts, evaluation code, and configurations | Planned |
-
-The Fig. 10 excerpt is shared with permission.
+For questions about benchmark materials or research collaborations, use [GitHub Issues](https://github.com/YujiaZhao0708/VITAL/issues).
 
 ## License
 
-Code and processed-data licensing will be clarified upon release. Third-party materials remain subject to the terms of their original data providers.
-
-## Contact
-
-For research questions, collaborations, or benchmark-related inquiries, please use [GitHub Issues](https://github.com/YujiaZhao0708/VITAL/issues).
+Third-party materials are subject to the original data providers’ terms. The Fig. 10 excerpt is shared with permission.
 
 ## Citation
 
-If VITAL is relevant to your research, please refer to the manuscript using the following provisional citation. Publication metadata will be updated when available.
-
 ```bibtex
-@unpublished{zhao2026vital,
+@misc{zhao2026vital,
   title  = {VITAL: A Difficulty-Aware Trustworthiness Benchmark for Vision-Language Interaction Reasoning in Mixed-Traffic Automated Driving},
   author = {Zhao, Yujia and Wang, Jie and Li, Yixin and Fan, Jialin and Ni, Ying and Sun, Jian},
-  note   = {Manuscript},
   year   = {2026},
   url    = {https://github.com/YujiaZhao0708/VITAL}
 }

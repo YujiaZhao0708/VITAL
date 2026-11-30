@@ -6,7 +6,7 @@
   <meta name="description" content="VITAL-8K, a difficulty-aware benchmark for vision-language interaction reasoning in mixed-traffic automated driving.">
   <meta name="theme-color" content="#ffffff">
   <title>VITAL · Mixed-Traffic Interaction Reasoning</title>
-  <link rel="stylesheet" href="assets/site.css?v=manuscript">
+  <link rel="stylesheet" href="assets/site.css?v=layout">
   <script src="assets/case.js?v=manuscript" defer></script>
 </head>
 <body>
@@ -25,7 +25,6 @@
   <main class="wrap">
     <section class="hero" aria-labelledby="title">
       <div class="hero-copy">
-        <p class="manuscript">IEEE T-ITS manuscript</p>
         <h1 id="title">VITAL</h1>
         <p class="paper-title">A Difficulty-Aware Trustworthiness Benchmark for Vision-Language Interaction Reasoning in Mixed-Traffic Automated Driving</p>
         <p class="authors">Yujia Zhao · Jie Wang · Yixin Li · Jialin Fan · Ying Ni · Jian Sun</p>
@@ -121,27 +120,13 @@
       <a class="framework" href="Fig.2.svg" aria-label="Open the VITAL framework figure">
         <img src="Fig.2.svg" width="6564" height="3192" loading="lazy" alt="The VITAL benchmark framework, including the interaction schema, difficulty stratification, failure taxonomy, and causal consistency probing.">
       </a>
-      <details class="score-code">
-        <summary>VITAL-Score gate · Eq. (16) · Python</summary>
-        <pre><code>from math import exp
-
-def vital_score(s_core, s_chain, s_aux,
-                kappa, tau_th):
-    z = kappa * (s_chain - tau_th)
-    e = exp(-abs(z))
-    numerator = 1.0 if z &gt;= 0 else e
-    gate = numerator / (1.0 + e)
-    return s_core * gate + s_aux</code></pre>
-      </details>
-      <p class="release">Code and processed annotations are planned upon acceptance or publication, subject to data-use permissions. <a href="https://github.com/YujiaZhao0708/VITAL#release-plan">Release plan</a></p>
     </section>
 
     <section class="section citation" id="citation" aria-labelledby="citation-title">
       <h2 id="citation-title">Citation</h2>
-      <pre><code>@unpublished{zhao2026vital,
+      <pre><code>@misc{zhao2026vital,
   title  = {VITAL: A Difficulty-Aware Trustworthiness Benchmark for Vision-Language Interaction Reasoning in Mixed-Traffic Automated Driving},
   author = {Zhao, Yujia and Wang, Jie and Li, Yixin and Fan, Jialin and Ni, Ying and Sun, Jian},
-  note   = {Manuscript},
   year   = {2026},
   url    = {https://github.com/YujiaZhao0708/VITAL}
 }</code></pre>
