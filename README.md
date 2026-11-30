@@ -240,7 +240,7 @@ VITAL organizes eight failure modes into three diagnostic tiers, distinguishing 
 | I · Temporal / structural | **F5** Causal gap | Missing causal connections |
 | II · Semantic / causal | **F3** Chain fabrication | Unsupported or invented causal events |
 | II · Semantic / causal | **F8** Narrative hallucination | Unsupported attributes, signals, or intentions |
-| III · Safety-critical | **F6** Criticality misclassification | Underestimated terminal interaction risk |
+| III · Safety-critical | **F6** Criticality misclassification | Predicts a recoverable outcome when the ground truth is irreversible |
 | III · Safety-critical | **F7** Awareness inversion | Incorrect attribution of participant awareness |
 
 ## Causal Consistency Probing
@@ -287,7 +287,7 @@ The self-refinement baseline and ECCR share video inputs, model backbone, call c
 
 | Human-assessed indicator | C2 | ECCR |
 |:--|--:|--:|
-| Fully supported causal chains ↑ | 55.8% | **65.8%** |
+| Supported chains ↑ | 55.8% | **65.8%** |
 | Unsupported causal attribution ↓ | 30.8% | **20.8%** |
 | Correct critical outcomes ↑ | 82 / 120 | **94 / 120** |
 | False-safe judgments ↓ | 13.3% | **8.3%** |
